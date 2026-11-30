@@ -317,15 +317,15 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
-    "@types/node": "^26.0.0",
+    "@types/node": "^26.6.6",
     "ajv": "^8.20.0",
-    "eslint": "^10.9.1",
-    "ts-json-schema-generator": "^2.9.0",
-    "tsup": "^8.0.0",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.60.1",
-    "vitest": "^4.0.16",
-    "zod": "4.5.4"
+    "eslint": "^10.15.0",
+    "ts-json-schema-generator": "^2.10.0",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.1.1",
+    "zod": "4.6.7"
   },
   "bin": {
     "wave-sdk": "./dist/bin.js"
