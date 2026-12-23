@@ -39,7 +39,7 @@
     },
     {
       "id": "voice",
-      "does": "Text-to-speech via `wave.voice.synthesize()`; voice-clone methods exist as SDK client surface but are not backed by the wave-voice product yet",
+      "does": "Text-to-speech via `wave.voice.synthesize()`; voice-clone methods exist, but cloning is currently unavailable and the API refuses it with 403 `VOICE_CLONE_CONSENT_REQUIRED`",
       "status": "lib"
     },
     {
@@ -170,7 +170,7 @@
     },
     {
       "id": "voice-tts-not-cloning",
-      "text": "wave.voice.synthesize() implements text-to-speech; the SDK also declares cloneVoice() client methods that are not backed by the wave-voice product",
+      "text": "wave.voice.synthesize() implements text-to-speech; the SDK also declares cloneVoice(), which is currently unavailable (the API returns 403)",
       "resolver": {
         "type": "grep",
         "target": "src/voice.ts",
@@ -334,7 +334,7 @@
           "`wave.voice`",
           "`VoiceAPI`",
           "lib",
-          "Text-to-speech via `synthesize()`; voice-clone methods are SDK surface only"
+          "Text-to-speech via `synthesize()`; voice cloning is currently unavailable (the API returns 403)"
         ],
         [
           "`wave.phone`",
