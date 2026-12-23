@@ -62,7 +62,7 @@ const ledger = await wave.meter.ledger({ channel: "mail" });
 | --- | --- | --- | --- |
 | `wave.clips` | `ClipsAPI` | lib | Video clips, exports, AI highlights |
 | `wave.editor` | `EditorAPI` | lib | Video editing, tracks, transitions, effects |
-| `wave.voice` | `VoiceAPI` | lib | Text-to-speech via `synthesize()`; voice-clone methods are SDK surface only |
+| `wave.voice` | `VoiceAPI` | lib | Text-to-speech via `synthesize()`; voice cloning is currently unavailable (the API returns 403) |
 | `wave.phone` | `PhoneAPI` | planned | Voice calling, conferences, numbers |
 | `wave.collab` | `CollabAPI` | sdk-surface | Real-time collaboration rooms |
 | `wave.captions` | `CaptionsAPI` | lib | Auto-captions, translation, burn-in |
@@ -341,7 +341,7 @@ const { Wave } = require("@wave-av/sdk");
 | Agent email send, reply, search, transcript email, and SMS via `wave.mail` (x402-USDC-settled sub-cent sends) | ![ga](https://img.shields.io/badge/ga-brightgreen?style=flat-square) |
 | Usage metering ledger and rollup by channel (mail/voice/sms/realtime/storage) via `wave.meter` (requires `meter:read` scope) | ![ga](https://img.shields.io/badge/ga-brightgreen?style=flat-square) |
 | Recording storage, VOD, archive policies via `wave.vault` (SDK TypeScript surface; no live backend yet) | ![planned](https://img.shields.io/badge/planned-lightgrey?style=flat-square) |
-| Text-to-speech via `wave.voice.synthesize()`; voice-clone methods exist as SDK client surface but are not backed by a live voice product yet | ![lib](https://img.shields.io/badge/lib-blueviolet?style=flat-square) |
+| Text-to-speech via `wave.voice.synthesize()`; voice-clone methods exist, but cloning is currently unavailable and the API refuses it with 403 `VOICE_CLONE_CONSENT_REQUIRED` | ![lib](https://img.shields.io/badge/lib-blueviolet?style=flat-square) |
 | Agent routing (route/pool) and an OpenAI-compatible proxy for LLM/agent traffic, shipped at the WAVE gateway; reachable from the SDK today via the base `WaveClient` request methods (no dedicated wrapper module yet) | ![ga](https://img.shields.io/badge/ga-brightgreen?style=flat-square) |
 
 ## The receipts
@@ -357,7 +357,7 @@ const { Wave } = require("@wave-av/sdk");
 | Current package.json version is 2.1.3 | grep `package.json` |
 | Each API module is independently importable via a package.json subpath export (e.g. @wave-av/sdk/pipeline) | grep `package.json` |
 | `compose()`/`saveFlow()` are independently importable via `@wave-av/sdk/compose`, and their types are generated from `src/compose-types.ts` (copied verbatim from the gateway's `POST /v1/compose` contract) into `schema/compose.schema.json` via `npm run schema:generate` | grep `package.json` exports, `schema/compose.schema.json` |
-| `wave.voice.synthesize()` implements text-to-speech; the SDK also declares `cloneVoice()` client methods that are not backed by a live voice product | grep the voice module source |
+| `wave.voice.synthesize()` implements text-to-speech; the SDK also declares `cloneVoice()`, which is currently unavailable (the API returns 403) | grep the voice module source |
 | A single `Wave` client class composes every API module as a readonly property | grep the SDK entry point |
 | Takes zod `^3.22.0 \|\| ^4.4.3` and `@opentelemetry/api ^1.7.0` as peer dependencies | grep `package.json` |
 
