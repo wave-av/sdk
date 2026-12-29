@@ -1,7 +1,6 @@
 name: GA evidence (VER-001)
 
-# Produces this repo's contribution to the WAVE GA readiness gate
-# (governance/plans/instinct-ga-validator/E1-HANDSHAKE.md, P2 row 3): a schema-shaped
+# Produces this repo's contribution to the WAVE GA readiness gate: a schema-shaped
 # ga-evidence.json for VER-001 ("version and release truth agree from source through
 # deployment"). See scripts/ga/ga-evidence.mjs for what is checked, what is deliberately
 # NOT emitted (CONTRACT-001 — no contract-hash pin exists in this repo today), and why.
@@ -92,9 +91,8 @@ jobs:
         # fails this job. Exit 1 (a criterion failed or is unknown) fails it too, EXCEPT on
         # `pull_request` — see the PR CONTRACT note in the header — where it logs a
         # `::warning` and exits 0, because a live-surface result is not a property of this
-        # PR's diff. Reaching the canonical intake at
-        # governance/ga-gate/evidence/incoming/wave-av__sdk.ga-evidence.json is a SEPARATE,
-        # credential-gated cross-repo step (opening a PR against claude-workstation), not
+        # PR's diff. Reaching the canonical intake is a SEPARATE,
+        # credential-gated cross-repo step (opening a PR against the internal control repo), not
         # part of this workflow; today the artifact uploaded above is how the evidence
         # leaves this repo.
         env:
