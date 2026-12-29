@@ -9,8 +9,8 @@ Event-driven automations on top of the launchd/cron registry. A job gains an opt
 
 ## Use
 - Public webhook endpoint: `https://automations.wave.online/` (Cloudflare Tunnel → local dispatch server on `:8899`).
-- GitHub webhook registered on `wave-av/claude-workstation` (issues / push / issue_comment).
-- Core: `eventMatches(event, match)` + `dispatchTriggerJob(job)` + `handleWebhook(event, jobs)` in `governance/automation-registry/lib/`.
+- GitHub webhook registered on an internal WAVE repository (issues / push / issue_comment).
+- Core: `eventMatches(event, match)` + `dispatchTriggerJob(job)` + `handleWebhook(event, jobs)` in the internal automation registry.
 
 ## When to use
 - To fire a job on a Slack message / GitHub event / webhook, declare a `trigger:` block on the registry job, then post the event to the endpoint. An empty `match` NEVER matches — no broad listeners.
