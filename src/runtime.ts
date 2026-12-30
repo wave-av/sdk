@@ -3,7 +3,7 @@ import { stripTrailingSlashes } from './url-util';
  * WAVE Runtime API client — the OpenAI-compatible runtime door.
  *
  * API-first foundation for the "any harness, one WAVE runtime" surface: `runtime.wave.online/v1`
- * (canonical) / `dsh.wave.online/v1` (alias), served by wave-runtime-spoke → gateway → provider star.
+ * (canonical) / `dsh.wave.online/v1` (alias), served by the WAVE runtime service → gateway → provider star.
  * This module is the thin typed client the `wave` CLI and the wave-runtime MCP server both call, so
  * the door's contract lives in exactly one place. Bearer-token auth (the door is key-gated on
  * completions; the models list is open). Standalone — deliberately not coupled to WaveClient's

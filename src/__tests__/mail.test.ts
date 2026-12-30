@@ -1,7 +1,7 @@
 /**
  * MailAPI Tests — E5 comms productization SDK surface.
  *
- * Verifies the SDK forwards the wave-mail-edge / gateway-proxied routes:
+ * Verifies the SDK forwards the mail routes behind the WAVE API gateway:
  *   POST /v1/mail/send
  *   POST /v1/mail/reply/:messageId
  *   GET  /v1/mail/search
