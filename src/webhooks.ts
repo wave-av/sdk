@@ -1,7 +1,7 @@
 /**
  * WAVE SDK - Webhooks API
  *
- * E9.3 tenant-webhook registration: POST /v1/comms/webhooks on the wave-mail-edge (internal-secret
+ * E9.3 tenant-webhook registration: POST /v1/comms/webhooks on the mail service (internal-secret
  * gated — a control-plane action). Registered inboxes receive HMAC-signed fan-out deliveries
  * (x-wave-webhook-sig) for every verified AgentMail event on that inbox.
  *

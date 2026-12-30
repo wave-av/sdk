@@ -2,7 +2,7 @@
  * WAVE SDK - Meter Types
  *
  * Types for the metering ledger and rollup surfaces. Shapes mirror the live
- * live WAVE metering surfaces; fields may be added as new channels land.
+ * WAVE metering surfaces; fields may be added as new channels land.
  */
 
 /** Per-channel usage in a ledger row. */

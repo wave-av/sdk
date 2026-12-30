@@ -6,7 +6,7 @@
  * them all — the CATALOG (id → surface) is the data, not 30 bespoke clients. This is the
  * "spoke-first, never from the apex" law: build the plane, plug the catalog in.
  *
- * Catalog source of truth: wave-av/wave-catalog `catalog/products.json` (vendored here so the SDK
+ * Catalog source of truth: WAVE's internal product catalog (vendored here so the SDK
  * resolves a product WITHOUT a runtime fetch; drift-gated against the live catalog in CI).
  */
 
@@ -19,7 +19,7 @@ export interface Product {
   surface: string;
 }
 
-/** The 31 WAVE products — vendored from wave-catalog/catalog/products.json. */
+/** The 31 WAVE products — vendored from WAVE's internal product catalog. */
 export const CATALOG: Product[] = [
   { id: "gateway", name: "WAVE Gateway", phase: "ga", surface: "https://api.wave.online" },
   { id: "docs", name: "Docs", phase: "ga", surface: "https://docs.wave.online" },

@@ -8,7 +8,7 @@ import './client-types.mjs';
  * WAVE SDK - Mail API
  *
  * Agent-facing comms surface: send, reply, search, transcript-email, and SMS via
- * the wave-mail-edge / gateway-proxied routes.
+ * the mail routes behind the WAVE API gateway.
  *
  * Sub-cent sends are x402-USDC-settled. Callers without a settled receipt will
  * receive a 402; the SDK surfaces this as a standard {@link WaveError}.
